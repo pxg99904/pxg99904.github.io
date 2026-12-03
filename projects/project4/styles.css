@@ -256,6 +256,15 @@ a {
   font: 24px/1 "Inter", sans-serif;
 }
 
+.breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.breadcrumb a:hover {
+  color: var(--teal);
+}
+
 .visit-info {
   padding-block: 55px 100px;
 }
