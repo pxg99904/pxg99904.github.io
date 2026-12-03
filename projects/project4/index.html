@@ -10,36 +10,43 @@
       href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;700&amp;family=Inter:wght@400;700&amp;family=Playfair+Display:wght@400;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" href="favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/x-icon" href="favicon/favicon.ico" />
+    <link rel="manifest" href="favicon/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="stylesheet" href="styles.css" />
+      <script src="navigation.js" defer></script>
   </head>
   <body>
     <div class="page" id="home">
-      <header class="hero hero-home">
+      <header class="hero-home">
         <nav class="nav">
           <a class="brand" href="./">
             <img src="images/aurora-art-museum-logo.svg" alt="Aurora Art Museum" />
             <img class="brand-subtitle" src="images/aurora-art-museum-subtitle.svg" alt="" />
           </a>
-          <div class="nav-links">
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">☰</button>
+          <div class="nav-links" id="primary-nav">
             <a href="exhibitions/">Exhibitions</a>
             <a href="events/">Events</a>
-            <a href="#">Collections</a>
-            <a href="#">Learn</a>
-            <a href="#">Join &amp; Give</a>
-            <a href="#">About</a>
+            <a href="collections/">Collections</a>
+            <a href="learn/">Learn</a>
+            <a href="join-give/">Join &amp; Give</a>
+            <a href="about/">About</a>
           </div>
-          <a class="button gold" href="visit/">Visit</a>
+          <a class="button-gold" href="visit/">Visit</a>
         </nav>
       </header>
 
       <main>
-        <section class="shell home-intro">
+        <section class="shell-home-intro">
           <div class="intro-heading">
             <h1>More than a gallery—it’s a gathering place.</h1>
             <div class="actions">
-              <a class="button gold" href="visit/">Visit</a>
-              <a class="button outline" href="visit/">Plan Your Visit</a>
+              <a class="button-gold" href="visit/">Visit</a>
+              <a class="button-outline" href="visit/">Plan Your Visit</a>
             </div>
           </div>
           <div class="info-grid">
@@ -67,13 +74,13 @@
           </div>
         </section>
 
-        <section class="shell gallery-section">
+        <section class="shell-gallery-section">
           <div class="section-heading">
             <h2>Now On View</h2>
-            <a href="exhibitions/">View All <span>›</span></a>
+            <a href="exhibitions/#now-on-view">View All <span>›</span></a>
           </div>
           <div class="card-grid">
-            <a class="art-card" href="exhibition-detail/">
+            <a class="art-card" href="exhibition-detail/#exhibition-light-and-shadow">
               <picture>
                 <source
                   srcset="images/light-and-shadow-charcoal-drawing.avif"
@@ -86,7 +93,7 @@
               </picture>
               <h3>Light &amp; Shadow: New Dimensions in Contemporary Art</h3>
             </a>
-            <a class="art-card" href="exhibitions/">
+            <a class="art-card" href="exhibitions/local-visions/#exhibition-local-visions">
               <picture>
                 <source srcset="images/local-visions-portrait-painting.avif" type="image/avif" />
                 <img
@@ -99,13 +106,13 @@
           </div>
         </section>
 
-        <section class="shell gallery-section">
+        <section class="shell-gallery-section">
           <div class="section-heading">
             <h2>Upcoming</h2>
-            <a href="exhibitions/">View All <span>›</span></a>
+            <a href="exhibitions/#upcoming">View All <span>›</span></a>
           </div>
           <div class="card-grid">
-            <a class="art-card" href="exhibitions/">
+            <a class="art-card" href="exhibitions/threads-of-memory/#exhibition-threads-of-memory">
               <picture>
                 <source srcset="images/threads-of-memory-painting.avif" type="image/avif" />
                 <img src="images/threads-of-memory-painting.jpg" alt="Painting of two people" />
@@ -113,17 +120,8 @@
               <h3>Threads of Memory</h3>
               <p>Through December 17, 2027</p>
             </a>
-            <a class="art-card" href="exhibitions/">
-              <picture>
-                <source
-                  srcset="images/digital-canvas-mountain-landscape.avif"
-                  type="image/avif"
-                />
-                <img
-                  src="images/digital-canvas-mountain-landscape.jpg"
-                  alt="Mountain landscape"
-                />
-              </picture>
+            <a class="art-card" href="exhibitions/the-digital-canvas/#exhibition-the-digital-canvas">
+              <img src="images/digital-landscape.avif" alt="Digital landscape artwork" />
               <h3>The Digital Canvas</h3>
               <p>Through December 17, 2027</p>
             </a>
@@ -132,7 +130,7 @@
       </main>
       <footer class="footer">
         <div>
-          <a class="brand footer-brand" href="./">
+          <a class="footer-brand" href="./">
             <img src="images/aurora-art-museum-logo-light.svg" alt="Aurora Art Museum" />
             <img class="brand-subtitle" src="images/aurora-art-museum-subtitle-light.svg" alt="" />
           </a>
@@ -143,9 +141,9 @@
           </div>
         </div>
         <nav class="footer-links">
-          <a class="button pale" href="visit/">Visit</a>
-          <a href="#">About</a><a href="#">Join &amp; Give</a><a href="#">Learn</a>
-          <a href="#">Collections</a><a href="events/">Events</a>
+          <a class="button-pale" href="visit/">Visit</a>
+          <a href="about/">About</a><a href="join-give/">Join &amp; Give</a><a href="learn/">Learn</a>
+          <a href="collections/">Collections</a><a href="events/">Events</a>
           <a href="exhibitions/">Exhibitions</a>
         </nav>
       </footer>

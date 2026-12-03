@@ -43,6 +43,30 @@
         .container + .container{
             margin-top: 24px;
         }
+        .dashboard-link{
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #173d3a;
+            box-shadow: 0 4px 12px #173d3a40;
+            z-index: 10;
+            transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+        }
+        .dashboard-link:hover{
+            background: #102e2d;
+            box-shadow: 0 6px 16px #173d3a55;
+            transform: translateY(-2px);
+        }
+        .dashboard-link:focus-visible{
+            outline: 3px solid #bb7183;
+            outline-offset: 4px;
+        }
+        @media (max-width: 600px){
+            .dashboard-link{right: 16px; bottom: 16px; width: 52px; height: 52px}
+        }
     </style>
 </head>
 <body>
@@ -67,5 +91,6 @@
             <li><a href="projects/project4/" target="_blank">Aurora Art Museum</a></li>
         </ul>
     </div>
+    <a class="dashboard-link" href="exercises/exercise-9/dashboard.html" aria-label="Open dashboard" title="Open dashboard"></a>
 </body>
 </html>

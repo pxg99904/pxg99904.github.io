@@ -10,35 +10,42 @@
       href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;700&amp;family=Inter:wght@400;700&amp;family=Playfair+Display:wght@400;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" href="../favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico" />
+    <link rel="manifest" href="../favicon/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="stylesheet" href="../styles.css" />
+      <script src="../navigation.js" defer></script>
   </head>
   <body>
     <div class="page" id="exhibitions">
-      <header class="hero hero-inner">
+      <header class="hero-inner">
         <nav class="nav">
           <a class="brand" href="../">
             <img src="../images/aurora-art-museum-logo.svg" alt="Aurora Art Museum" />
             <img class="brand-subtitle" src="../images/aurora-art-museum-subtitle.svg" alt="" />
           </a>
-          <div class="nav-links">
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">☰</button>
+          <div class="nav-links" id="primary-nav">
             <a href="./">Exhibitions</a>
             <a href="../events/">Events</a>
-            <a href="#">Collections</a>
-            <a href="#">Learn</a>
-            <a href="#">Join &amp; Give</a>
-            <a href="#">About</a>
+            <a href="../collections/">Collections</a>
+            <a href="../learn/">Learn</a>
+            <a href="../join-give/">Join &amp; Give</a>
+            <a href="../about/">About</a>
           </div>
-          <a class="button gold" href="../visit/">Visit</a>
+          <a class="button-gold" href="../visit/">Visit</a>
         </nav>
         <h1 class="page-title">EXHIBITIONS</h1>
       </header>
-      <main class="shell listing">
+      <main class="shell-listing">
         <p class="breadcrumb">
           <a href="../">Home</a> &gt; <span aria-current="page">Exhibitions</span>
         </p>
-        <h2>Now On View</h2>
-        <a class="wide-card" href="../exhibition-detail/">
+        <h2 id="now-on-view">Now On View</h2>
+        <a class="wide-card" id="exhibition-light-and-shadow" href="../exhibition-detail/#exhibition-light-and-shadow">
           <picture>
             <source srcset="../images/light-and-shadow-charcoal-drawing.avif" type="image/avif" />
             <img src="../images/light-and-shadow-charcoal-drawing.png" alt="Charcoal drawing of vessels" />
@@ -46,61 +53,67 @@
           <h3>Light &amp; Shadow: New Dimensions in Contemporary Art</h3>
           <p>Through December 17th</p>
         </a>
-        <div class="wide-card">
+        <a class="wide-card" id="exhibition-local-visions" href="local-visions/#exhibition-local-visions">
           <picture>
             <source srcset="../images/local-visions-portrait-painting.avif" type="image/avif" />
             <img src="../images/local-visions-portrait-painting.jpg" alt="Portrait painting" />
           </picture>
           <h3>Local Visions: Artists of Our City</h3>
           <p>Through January 11th</p>
-        </div>
-        <h2>Upcoming</h2>
-        <div class="wide-card">
-          <picture>
-            <source
-              srcset="../images/digital-canvas-mountain-landscape.avif"
-              type="image/avif"
-            />
-            <img src="../images/digital-canvas-mountain-landscape.jpg" alt="Mountain landscape" />
-          </picture>
+        </a>
+        <h2 id="upcoming">Upcoming</h2>
+        <a
+          class="wide-card"
+          id="exhibition-the-digital-canvas"
+          href="the-digital-canvas/#exhibition-the-digital-canvas"
+        >
+          <img src="../images/digital-landscape.avif" alt="Digital landscape artwork" />
           <h3>The Digital Canvas</h3>
           <p>Opening December 1st</p>
-        </div>
-        <div class="wide-card">
+        </a>
+        <a class="wide-card" id="exhibition-threads-of-memory" href="threads-of-memory/#exhibition-threads-of-memory">
           <picture>
             <source srcset="../images/threads-of-memory-painting.avif" type="image/avif" />
             <img src="../images/threads-of-memory-painting.jpg" alt="Painting of two people" />
           </picture>
           <h3>Threads of Memory</h3>
           <p>Opening October 12th</p>
-        </div>
-        <h2>Past</h2>
-        <div class="wide-card">
+        </a>
+        <h2 id="past">Past</h2>
+        <a class="wide-card" id="exhibition-echoes-of-nature" href="echoes-of-nature/#exhibition-echoes-of-nature">
           <picture>
             <source srcset="../images/echoes-of-nature-art-center.avif" type="image/avif" />
             <img src="../images/echoes-of-nature-art-center.jpg" alt="Outdoor art center" />
           </picture>
           <h3>Echoes of Nature</h3>
-        </div>
-        <div class="wide-card">
+        </a>
+        <a
+          class="wide-card"
+          id="exhibition-global-perspectives-women-in-art"
+          href="global-perspectives-women-in-art/#exhibition-global-perspectives-women-in-art"
+        >
           <picture>
             <source srcset="../images/women-in-art-red-line-work.avif" type="image/avif" />
             <img src="../images/women-in-art-red-line-work.png" alt="Red line artwork" />
           </picture>
           <h3>Global Perspectives: Women in Art</h3>
-        </div>
+        </a>
       </main>
-      <footer class="footer compact-footer">
+      <footer class="footer-compact">
         <div>
-          <a class="brand footer-brand" href="../">
+          <a class="footer-brand" href="../">
             <img src="../images/aurora-art-museum-logo-light.svg" alt="Aurora Art Museum" />
             <img class="brand-subtitle" src="../images/aurora-art-museum-subtitle-light.svg" alt="" />
           </a>
           <p>Aurora Art Museum<br />123 Main Street, Harrisburg, PA 17110</p>
         </div>
         <nav class="footer-links">
-          <a class="button pale" href="../visit/">Visit</a>
+          <a class="button-pale" href="../visit/">Visit</a>
           <a href="../">Home</a>
+          <a href="../collections/">Collections</a>
+          <a href="../learn/">Learn</a>
+          <a href="../join-give/">Join &amp; Give</a>
+          <a href="../about/">About</a>
           <a href="../events/">Events</a>
         </nav>
       </footer>

@@ -10,34 +10,41 @@
       href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;700&amp;family=Inter:wght@400;700&amp;family=Playfair+Display:wght@400;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" href="../favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png" />
+    <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico" />
+    <link rel="manifest" href="../favicon/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="stylesheet" href="../styles.css" />
+      <script src="../navigation.js" defer></script>
   </head>
   <body>
     <div class="page" id="events">
-      <header class="hero hero-inner">
+      <header class="hero-inner">
         <nav class="nav">
           <a class="brand" href="../">
             <img src="../images/aurora-art-museum-logo.svg" alt="Aurora Art Museum" />
             <img class="brand-subtitle" src="../images/aurora-art-museum-subtitle.svg" alt="" />
           </a>
-          <div class="nav-links">
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">☰</button>
+          <div class="nav-links" id="primary-nav">
             <a href="../exhibitions/">Exhibitions</a>
             <a href="./">Events</a>
-            <a href="#">Collections</a>
-            <a href="#">Learn</a>
-            <a href="#">Join &amp; Give</a>
-            <a href="#">About</a>
+            <a href="../collections/">Collections</a>
+            <a href="../learn/">Learn</a>
+            <a href="../join-give/">Join &amp; Give</a>
+            <a href="../about/">About</a>
           </div>
-          <a class="button gold" href="../visit/">Visit</a>
+          <a class="button-gold" href="../visit/">Visit</a>
         </nav>
         <h1 class="page-title">EVENTS</h1>
       </header>
-      <main class="shell events-list">
+      <main class="shell-events-list">
         <p class="breadcrumb">
           <a href="../">Home</a> &gt; <span aria-current="page">Events</span>
         </p>
-        <article class="event">
+        <article class="event" id="event-first-friday">
           <picture>
             <source srcset="../images/first-friday-event.avif" type="image/avif" />
             <img src="../images/first-friday-event.jpg" alt="First Friday event" />
@@ -48,7 +55,7 @@
             <p>Late-night gallery hours, live performances, and food trucks</p>
           </div>
         </article>
-        <article class="event">
+        <article class="event" id="event-artist-talks">
           <picture>
             <source srcset="../images/artist-talk-event.avif" type="image/avif" />
             <img src="../images/artist-talk-event.jpg" alt="Artist talk" />
@@ -59,7 +66,7 @@
             <p>Meet the creators behind the work, every second Saturday.</p>
           </div>
         </article>
-        <article class="event">
+        <article class="event" id="event-family-sundays">
           <picture>
             <source srcset="../images/local-visions-portrait-painting.avif" type="image/avif" />
             <img src="../images/local-visions-portrait-painting.jpg" alt="Family Sundays" />
@@ -70,7 +77,7 @@
             <p>Interactive workshops designed for children and parents alike.</p>
           </div>
         </article>
-        <article class="event">
+        <article class="event" id="event-film-nights">
           <picture>
             <source srcset="../images/film-night-event.avif" type="image/avif" />
             <img src="../images/film-night-event.png" alt="Film night" />
@@ -82,17 +89,22 @@
           </div>
         </article>
       </main>
-      <footer class="footer compact-footer">
+      <footer class="footer-compact">
         <div>
-          <a class="brand footer-brand" href="../">
+          <a class="footer-brand" href="../">
             <img src="../images/aurora-art-museum-logo-light.svg" alt="Aurora Art Museum" />
             <img class="brand-subtitle" src="../images/aurora-art-museum-subtitle-light.svg" alt="" />
           </a>
           <p>Aurora Art Museum<br />123 Main Street, Harrisburg, PA 17110</p>
         </div>
         <nav class="footer-links">
-          <a class="button pale" href="../visit/">Visit</a>
+          <a class="button-pale" href="../visit/">Visit</a>
           <a href="../">Home</a>
+          <a href="../collections/">Collections</a>
+          <a href="../learn/">Learn</a>
+          <a href="../join-give/">Join &amp; Give</a>
+          <a href="../about/">About</a>
+          <a href="./">Events</a>
           <a href="../exhibitions/">Exhibitions</a>
         </nav>
       </footer>
