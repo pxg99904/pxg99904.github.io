@@ -60,13 +60,13 @@ button:hover:not(:disabled) {
 
 .hero-home {
   height: 775px;
-  background-image: url("images/4562d.jpg");
+  background-image: url("images/skeleton-in-lily-pad-painting.jpg");
   background-position: center 42%;
 }
 
 .hero-inner {
   height: 323px;
-  background-image: url("images/32ec7.png");
+  background-image: url("images/starry-sky-banner.png");
   background-position: center 33%;
 }
 
