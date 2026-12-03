@@ -33,34 +33,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Individual frame exports display their single page without hash routing. */
-.frame-export .page {
-  display: block;
-}
-
-.frame-export .page:target {
-  display: block;
-}
-
 a {
   color: inherit;
 }
 
 .page {
-  display: none;
   min-height: 100vh;
-}
-
-#home {
-  display: block;
-}
-
-.page:target {
-  display: block;
-}
-
-body:has(.page:not(#home):target) #home {
-  display: none;
 }
 
 .shell {
@@ -471,7 +449,7 @@ body:has(.page:not(#home):target) #home {
   min-height: 430px;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
   .shell {
     width: calc(100% - 48px);
   }
