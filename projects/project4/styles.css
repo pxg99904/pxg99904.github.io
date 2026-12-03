@@ -1,16 +1,3 @@
-@font-face {
-  font-family: "Cabin";
-  src: url("https://static.figma.com/font/Cabin_wdth_wght__1") format("woff2");
-}
-@font-face {
-  font-family: "Inter";
-  src: url("https://static.figma.com/font/Inter_1") format("woff2");
-}
-@font-face {
-  font-family: "Playfair Display";
-  src: url("https://static.figma.com/font/PlayfairDisplay_wght__1") format("woff2");
-}
-
 :root {
   --gold: #bd8c38;
   --teal: #15626a;
