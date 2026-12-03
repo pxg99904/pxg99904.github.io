@@ -24,6 +24,16 @@ a {
   color: inherit;
 }
 
+a,
+button {
+  transition: filter 150ms ease;
+}
+
+a:hover,
+button:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
 .page {
   min-height: 100vh;
 }
@@ -246,10 +256,6 @@ a {
 .breadcrumb a {
   text-decoration: underline;
   text-underline-offset: 0.15em;
-}
-
-.breadcrumb a:hover {
-  color: var(--teal);
 }
 
 .visit-info {
