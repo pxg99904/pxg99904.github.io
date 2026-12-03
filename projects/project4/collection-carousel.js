@@ -21,19 +21,38 @@ function makeClone(slide) {
 track.prepend(...(cloneCount ? slides.slice(-cloneCount).map(makeClone) : []));
 track.append(...slides.slice(0, cloneCount).map(makeClone));
 
-function setPosition(index) {
-  const cardWidth = windowElement.clientWidth / 3;
+function setPosition(index, previousIndex) {
   const trackIndex = cloneCount + index;
-  track.style.transform = `translateX(-${(trackIndex - 0.5) * cardWidth}px)`;
+  const cards = Array.from(track.children);
+  const precedingWidth = cards
+    .slice(0, trackIndex)
+    .reduce((width, card) => width + card.getBoundingClientRect().width, 0);
+  const activeWidth = cards[trackIndex].getBoundingClientRect().width;
+  const offset = precedingWidth + (activeWidth - windowElement.clientWidth) / 2;
+  const visibleIndices = new Set([trackIndex - 1, trackIndex, trackIndex + 1]);
+
+  if (previousIndex !== undefined) {
+    const previousTrackIndex = cloneCount + previousIndex;
+    visibleIndices.add(previousTrackIndex - 1);
+    visibleIndices.add(previousTrackIndex);
+    visibleIndices.add(previousTrackIndex + 1);
+  }
+
+  cards.forEach((card, cardIndex) => {
+    card.style.visibility = visibleIndices.has(cardIndex) ? "visible" : "hidden";
+  });
+
+  track.style.transform = `translateX(-${offset}px)`;
 }
 
 function showSlide(index, animate = true) {
+  const previousSlide = activeSlide;
   activeSlide = (index + slides.length) % slides.length;
   wrapPending = animate && (index < 0 || index >= slides.length);
 
   if (desktop.matches) {
     if (!animate) track.style.transition = "none";
-    setPosition(index);
+    setPosition(index, animate ? previousSlide : undefined);
     if (!animate) {
       track.getBoundingClientRect();
       track.style.transition = "";
@@ -41,6 +60,9 @@ function showSlide(index, animate = true) {
   } else {
     track.style.transform = "";
     wrapPending = false;
+    track.querySelectorAll(".collection-card").forEach((card) => {
+      card.style.visibility = "";
+    });
   }
 
   dots.forEach((dot, dotIndex) => {
@@ -53,13 +75,18 @@ function showSlide(index, animate = true) {
 }
 
 track.addEventListener("transitionend", (event) => {
-  if (event.target !== track || !wrapPending) return;
+  if (event.target !== track) return;
 
-  wrapPending = false;
-  track.style.transition = "none";
+  if (wrapPending) {
+    wrapPending = false;
+    track.style.transition = "none";
+    setPosition(activeSlide);
+    track.getBoundingClientRect();
+    track.style.transition = "";
+    return;
+  }
+
   setPosition(activeSlide);
-  track.getBoundingClientRect();
-  track.style.transition = "";
 });
 
 carousel.querySelector("[data-previous]").addEventListener("click", () => {
@@ -72,6 +99,31 @@ carousel.querySelector("[data-next]").addEventListener("click", () => {
 
 dots.forEach((dot, index) => {
   dot.addEventListener("click", () => showSlide(index));
+});
+
+carousel.addEventListener("keydown", (event) => {
+  if (!event.target.closest(".collection-carousel-arrow, .collection-carousel-dot")) return;
+
+  let nextSlide;
+
+  if (event.key === "ArrowLeft") {
+    nextSlide = activeSlide - 1;
+  } else if (event.key === "ArrowRight") {
+    nextSlide = activeSlide + 1;
+  } else if (event.key === "Home") {
+    nextSlide = 0;
+  } else if (event.key === "End") {
+    nextSlide = slides.length - 1;
+  } else {
+    return;
+  }
+
+  event.preventDefault();
+  showSlide(nextSlide);
+
+  if (event.target.closest(".collection-carousel-dot")) {
+    dots[activeSlide].focus();
+  }
 });
 
 window.addEventListener("resize", () => showSlide(activeSlide, false));

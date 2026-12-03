@@ -2,6 +2,7 @@
   --gold: #bd8c38;
   --teal: #15626a;
   --charcoal: #343434;
+  --nav-height: 120px;
 }
 
 * {
@@ -10,6 +11,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
 }
 
 body {
@@ -22,6 +24,11 @@ body {
 
 a {
   color: inherit;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
 
 picture {
@@ -97,6 +104,7 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
 
 .hero-inner {
   height: 323px;
+  padding-top: var(--nav-height);
   background-image: url("images/starry-sky-banner.png");
   background-image: image-set(
     url("images/starry-sky-banner.avif") type("image/avif"),
@@ -106,14 +114,19 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
 }
 
 .nav {
-  position: relative;
-  z-index: 1;
-  width: min(calc(100% - 80px), 1440px);
-  height: 120px;
-  margin: auto;
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  margin: 0;
+  padding-inline: max(40px, calc((100vw - 1440px) / 2));
   display: flex;
   align-items: center;
   gap: 50px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.88), rgba(16, 41, 44, 0.96));
 }
 
 .brand,
@@ -293,6 +306,7 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
 }
 
 .breadcrumb {
+  margin-bottom: 44px;
   color: rgba(0, 0, 0, 0.58);
   font: 24px/1 "Inter", sans-serif;
 }
@@ -300,10 +314,6 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
 .breadcrumb a {
   text-decoration: underline;
   text-underline-offset: 0.15em;
-}
-
-.shell-about-page > .breadcrumb {
-  margin-bottom: 20px;
 }
 
 .shell-visit-info {
@@ -390,6 +400,10 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   align-items: center;
 }
 
+.shell-events-list > .breadcrumb + .event {
+  margin-top: 44px;
+}
+
 .event img {
   width: 100%;
   height: 424px;
@@ -444,6 +458,58 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   line-height: 1.17;
 }
 
+.exhibition-feature-heading {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.exhibition-feature-heading h1 {
+  margin: 12px 0 0;
+  font: 700 48px/1.12 "Playfair Display", serif;
+}
+
+.exhibition-feature-heading .muted {
+  font-size: 24px;
+}
+
+.exhibition-feature-painting {
+  display: block;
+  width: min(100%, 900px);
+  margin: 28px auto 42px;
+}
+
+.exhibition-feature-painting img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 670px;
+  object-fit: contain;
+}
+
+.exhibition-artist-bios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.exhibition-artist-bios--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.exhibition-artist-bio h2 {
+  margin: 0 0 16px;
+  font: 700 28px/1.15 "Playfair Display", serif;
+}
+
+.exhibition-artist-bio p {
+  margin: 0 0 16px;
+  font: 18px/1.5 "Inter", sans-serif;
+}
+
+.exhibition-artist-bio p:last-child {
+  margin-bottom: 0;
+}
+
 .footer,
 .footer-compact {
   min-height: 569px;
@@ -471,6 +537,25 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
 
 .footer p {
   font-size: 20px;
+}
+
+.footer-contact-info {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.footer-contact-info p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.footer-contact-info a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  overflow-wrap: anywhere;
 }
 
 .socials {
@@ -509,6 +594,10 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   padding-block: 36px 88px;
 }
 
+.shell-collections-page {
+  padding-bottom: 98px;
+}
+
 .shell-collections-page section > h2,
 .membership > h2,
 .shell-about-page h2 {
@@ -525,7 +614,7 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
 
 .collection-carousel {
   position: relative;
-  margin-top: 30px;
+  margin-top: 40px;
 }
 
 .collection-carousel-window {
@@ -543,7 +632,7 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   flex: 0 0 calc(100% / 3);
   min-width: 0;
   box-sizing: border-box;
-  padding-inline: 0;
+  padding-inline: 13px;
 }
 
 .collection-carousel-clone {
@@ -579,7 +668,7 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   display: flex;
   justify-content: center;
   gap: 12px;
-  margin-top: 18px;
+  margin-top: 28px;
 }
 
 .collection-carousel-dot {
@@ -635,7 +724,7 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   }
 
   .collection-carousel-arrow {
-    top: min(calc(17.5vw - 24px), 231px);
+    top: min(calc(17.5vw - 19px), 236px);
   }
 
   .collection-carousel-clone {
@@ -643,37 +732,41 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   }
 
   .collection-artwork {
-    height: min(35vw, 510px);
+    height: min(calc(35vw + 10px), 520px);
     grid-template-columns: minmax(0, 1fr);
   }
 
   .collection-artwork > img {
-    width: auto;
+    width: var(--artwork-width);
     height: auto;
-    max-width: none;
+    max-width: 100%;
     max-height: none;
     object-fit: contain;
   }
 
-  .collection-card[data-artwork="aurora-rising"] .collection-artwork > img {
-    width: min(22vw, 320px);
+  .collection-carousel-track .collection-card {
+    flex-basis: calc(var(--artwork-width) + 26px);
   }
 
-  .collection-card[data-artwork="midnight-river"] .collection-artwork > img {
-    width: min(36vw, 524px);
+  .collection-card[data-artwork="aurora-rising"] {
+    --artwork-width: min(22vw, 320px);
   }
 
-  .collection-card[data-artwork="ceremonial-vessel"] .collection-artwork > img {
-    width: min(35vw, 510px);
+  .collection-card[data-artwork="midnight-river"] {
+    --artwork-width: min(30vw, 455px);
   }
 
-  .collection-card[data-artwork="cityscape-in-motion"] .collection-artwork > img {
-    width: min(25vw, 364px);
+  .collection-card[data-artwork="ceremonial-vessel"] {
+    --artwork-width: min(30vw, 455px);
+  }
+
+  .collection-card[data-artwork="cityscape-in-motion"] {
+    --artwork-width: min(25vw, 364px);
   }
 }
 
 .collection-card h3 {
-  margin: 24px 0 8px;
+  margin: 34px 0 18px;
   font: 700 clamp(26px, 2.5vw, 36px) / 1.1 "Playfair Display", serif;
   text-align: center;
 }
@@ -689,7 +782,7 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 56px;
-  align-items: start;
+  align-items: center;
   margin-top: 30px;
 }
 
@@ -997,7 +1090,169 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   margin-top: 0;
 }
 
+@media (min-width: 768px) and (max-width: 1100px) {
+  :root {
+    --nav-height: 72px;
+  }
+
+  .nav {
+    justify-content: space-between;
+    gap: 20px;
+    padding-inline: 40px;
+  }
+
+  .brand {
+    width: 90px;
+    height: 52px;
+  }
+
+  .brand > img:first-child {
+    width: 90px;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-links {
+    position: static;
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    max-width: none;
+    margin-inline: 0;
+    font-size: clamp(13px, 1.65vw, 18px);
+  }
+
+  .nav-links a {
+    white-space: nowrap;
+  }
+
+  .nav > .button-gold {
+    min-width: 95px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .hero-inner {
+    height: clamp(180px, 22vw, 220px);
+  }
+
+  .page-title {
+    margin-top: 30px;
+    font-size: 36px;
+    letter-spacing: 10px;
+  }
+
+  .shell-collections-page,
+  .shell-collection-detail,
+  .shell-learn-page,
+  .shell-join-page,
+  .shell-about-page {
+    padding-block: 26px 52px;
+  }
+
+  .shell-collections-page {
+    padding-bottom: 62px;
+  }
+
+  .shell-collections-page section > h2,
+  .shell-about-page h2,
+  .collection-detail-grid h2,
+  .join-hero h2 {
+    font-size: 30px;
+  }
+
+  .collection-card h3 {
+    font-size: 23px;
+  }
+
+  .collection-card p {
+    font-size: 14px;
+  }
+
+  .intro-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .intro-heading h1 {
+    max-width: 760px;
+  }
+
+  .actions {
+    gap: 16px;
+  }
+
+  .actions .button-gold,
+  .actions .button-outline {
+    min-width: 0;
+    height: 68px;
+    flex: 1;
+    font-size: 24px;
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .visit-columns article {
+    padding-inline: 12px;
+  }
+
+  .visit-columns h2 {
+    margin-bottom: 22px;
+    font-size: 26px;
+    letter-spacing: 3px;
+  }
+
+  .visit-columns p {
+    font-size: 17px;
+  }
+
+  .event {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .event img {
+    height: auto;
+    aspect-ratio: 1.5;
+  }
+
+  .event h2 {
+    font-size: 38px;
+  }
+
+  .event p {
+    font-size: 19px;
+  }
+
+  .detail-grid {
+    gap: 40px;
+  }
+
+  .exhibition-feature-heading h1 {
+    font-size: 36px;
+  }
+
+  .exhibition-artist-bios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-grid > img,
+  .detail-grid > picture > img {
+    height: clamp(380px, 55vw, 560px);
+  }
+}
+
 @media (max-width: 767px) {
+  :root {
+    --nav-height: 112px;
+  }
+
   .shell,
   .shell-home-intro,
   .shell-gallery-section,
@@ -1022,10 +1277,8 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   }
 
   .nav {
-    width: calc(100% - 48px);
-    height: 112px;
+    padding-inline: 24px;
     justify-content: space-between;
-    z-index: 3;
   }
 
   .nav-toggle {
@@ -1045,8 +1298,8 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   .nav-links {
     position: absolute;
     top: 100%;
-    right: 0;
-    left: 0;
+    right: 24px;
+    left: 24px;
     z-index: 2;
     display: none;
     flex-direction: column;
@@ -1261,6 +1514,27 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
     font-size: 35px;
   }
 
+  .exhibition-feature-heading h1 {
+    font-size: 32px;
+  }
+
+  .exhibition-feature-painting {
+    margin: 22px auto 28px;
+  }
+
+  .exhibition-artist-bios {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .exhibition-artist-bio h2 {
+    font-size: 24px;
+  }
+
+  .exhibition-artist-bio p {
+    font-size: 16px;
+  }
+
   .detail-copy {
     margin-top: 30px;
     font-size: 18px;
@@ -1289,6 +1563,10 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
 
   .footer p {
     font-size: 11px;
+  }
+
+  .footer-contact-info p {
+    font-size: 14px;
   }
 
   .socials {
@@ -1324,6 +1602,10 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
     padding-block: 22px 48px;
   }
 
+  .shell-collections-page {
+    padding-bottom: 58px;
+  }
+
   .shell-collections-page section > h2,
   .shell-about-page h2,
   .collection-detail-grid h2,
@@ -1337,13 +1619,13 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
 
   .collection-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 38px;
   }
 
   .collection-carousel {
     width: auto;
     display: block;
-    margin-top: 30px;
+    margin-top: 40px;
     margin-left: 0;
   }
 
@@ -1354,7 +1636,7 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   .collection-carousel-track {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 38px;
     margin-top: 0;
     transform: none !important;
     transition: none;
