@@ -126,6 +126,12 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   display: flex;
   align-items: center;
   gap: 50px;
+  background: transparent;
+}
+
+.nav:hover,
+.nav:focus-within,
+.nav.nav-scrolled {
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.88), rgba(16, 41, 44, 0.96));
 }
 
@@ -556,6 +562,7 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   min-height: 44px;
   align-items: center;
   overflow-wrap: anywhere;
+  text-decoration: none;
 }
 
 .socials {
