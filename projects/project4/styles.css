@@ -24,6 +24,10 @@ a {
   color: inherit;
 }
 
+picture {
+  display: block;
+}
+
 a,
 button {
   transition: filter 150ms ease;
@@ -60,13 +64,21 @@ button:hover:not(:disabled) {
 
 .hero-home {
   height: 775px;
-  background-image: url("images/skeleton-in-lily-pad-painting.avif");
+  background-image: url("images/skeleton-in-lily-pad-painting.jpg");
+  background-image: image-set(
+    url("images/skeleton-in-lily-pad-painting.avif") type("image/avif"),
+    url("images/skeleton-in-lily-pad-painting.jpg") type("image/jpeg")
+  );
   background-position: center 42%;
 }
 
 .hero-inner {
   height: 323px;
-  background-image: url("images/starry-sky-banner.avif");
+  background-image: url("images/starry-sky-banner.png");
+  background-image: image-set(
+    url("images/starry-sky-banner.avif") type("image/avif"),
+    url("images/starry-sky-banner.png") type("image/png")
+  );
   background-position: center 33%;
 }
 
@@ -374,7 +386,7 @@ button:hover:not(:disabled) {
   gap: 88px;
 }
 
-.detail-grid > img {
+.detail-grid > picture > img {
   width: 100%;
   height: 670px;
   object-fit: cover;
@@ -647,7 +659,7 @@ button:hover:not(:disabled) {
     margin-top: 26px;
   }
 
-  .detail-grid > img {
+  .detail-grid > picture > img {
     height: auto;
     aspect-ratio: 0.94;
   }
