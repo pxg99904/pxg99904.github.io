@@ -93,7 +93,7 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
 }
 
 .hero-home {
-  height: clamp(280px, 46svh, 480px);
+  height: clamp(340px, 62svh, 620px);
   background-image: url("images/skeleton-in-lily-pad-painting.jpg");
   background-image: image-set(
     url("images/skeleton-in-lily-pad-painting.avif") type("image/avif"),
@@ -219,6 +219,47 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   padding-top: 30px;
 }
 
+.home-priority {
+  height: 33svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 8px;
+}
+
+.home-priority .intro-heading {
+  gap: 20px;
+}
+
+.home-priority .intro-heading h1 {
+  margin: 0;
+  font-size: clamp(28px, 2.5vw, 36px);
+  line-height: 1.08;
+}
+
+.home-priority .actions {
+  gap: 12px;
+}
+
+.home-priority .actions .button-gold,
+.home-priority .actions .button-outline {
+  min-width: clamp(130px, 13vw, 180px);
+  height: 44px;
+  font-size: 18px;
+}
+
+.home-priority .info-grid {
+  margin-top: 25px;
+  padding-top: 25px;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+.home-priority .info-grid p {
+  margin: 0;
+}
+
 .intro-heading {
   display: flex;
   align-items: center;
@@ -244,14 +285,14 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
 }
 
 .info-grid {
-  margin-top: 34px;
-  padding-top: 34px;
+  margin-top: 60px;
+  padding-top: 60px;
   border-top: 2px solid #d2d2d2;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 54px;
   color: rgba(52, 52, 52, 0.66);
-  font-size: 20px;
+  font-size: 50px;
 }
 
 .info-grid strong {
@@ -496,10 +537,6 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
-}
-
-.exhibition-artist-bios--two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .exhibition-artist-bio h2 {
@@ -1099,33 +1136,42 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
 
 @media (min-width: 768px) and (max-width: 1200px) {
   .home-priority {
-    padding-top: 20px;
+    height: 33svh;
+    justify-content: flex-start;
+    padding: 4.5svh 0 8px;
   }
 
   .home-priority .intro-heading {
-    gap: 20px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
   }
 
   .home-priority .intro-heading h1 {
-    font-size: clamp(34px, 3.5vw, 42px);
+    max-width: 50%;
+    flex: 1 1 50%;
+    font-size: clamp(30px, 3vw, 34px);
   }
 
   .home-priority .actions {
-    gap: 12px;
+    gap: 8px;
   }
 
   .home-priority .actions .button-gold,
   .home-priority .actions .button-outline {
-    min-width: 160px;
+    min-width: clamp(138px, 18vw, 175px);
     height: 54px;
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .home-priority .info-grid {
-    margin-top: 12px;
-    padding-top: 12px;
-    gap: 20px;
-    font-size: 16px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 14px;
+    padding-top: 3px;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.1;
   }
 }
 
@@ -1277,10 +1323,6 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
     font-size: 36px;
   }
 
-  .exhibition-artist-bios {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .detail-grid > img,
   .detail-grid > picture > img {
     height: clamp(380px, 55vw, 560px);
@@ -1307,7 +1349,7 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   }
 
   .hero-home {
-    height: clamp(300px, 52svh, 420px);
+    height: clamp(340px, 63svh, 504px);
     background-position: center;
   }
 
@@ -1430,9 +1472,11 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   }
 
   .home-priority {
+    height: 33svh;
     display: flex;
     flex-direction: column;
-    padding-top: 12px;
+    justify-content: center;
+    padding-block: 0;
   }
 
   .home-priority .intro-heading {
@@ -1440,13 +1484,14 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
   }
 
   .home-priority .info-grid {
-    order: 1;
-    margin-top: 0;
-    padding-top: 0;
+    order: 3;
+    margin-top: 14px;
+    padding-top: 2px;
+    border-top: 1px solid #d2d2d2;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 12px;
-    font-size: 13px;
-    line-height: 1.25;
+    gap: 4px 8px;
+    font-size: 12.5px;
+    line-height: 1;
   }
 
   .home-priority .info-grid p {
@@ -1457,24 +1502,24 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
     order: 2;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 12px;
+    gap: 6px;
+    margin-top: 4px;
   }
 
   .home-priority .actions .button-gold,
   .home-priority .actions .button-outline {
     min-width: 0;
-    height: 48px;
-    padding-inline: 6px;
-    font-size: 16px;
+    height: 44px;
+    padding-inline: 4px;
+    font-size: 14px;
   }
 
   .home-priority .intro-heading h1 {
-    order: 3;
+    order: 1;
     max-width: none;
-    margin-top: 16px;
-    font-size: 28px;
-    line-height: 1.1;
+    margin-top: 0;
+    font-size: 18px;
+    line-height: 1.05;
   }
 
   .shell-gallery-section {
