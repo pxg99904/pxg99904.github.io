@@ -1128,6 +1128,8 @@ a:focus-visible:not(.button-gold):not(.button-outline):not(.button-pale):not(.ar
 
 .shell-about-page section {
   max-width: 850px;
+  margin-inline: auto;
+  text-align: left;
 }
 
 .shell-about-page h2 {
